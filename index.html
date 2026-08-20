@@ -990,13 +990,14 @@
       async function generateLines() {
         const baseDescription = descriptionInput.value.trim();
         let description = baseDescription;
+        const imageValue = uploadedImages.length ? uploadedImages[0].dataUrl : null;
 
         if (uploadedImages.length) {
           const imageDetails = uploadedImages
             .map((img, index) => `Image ${index + 1}: ${img.name || 'uploaded screenshot'}`)
             .join('; ');
 
-          description = `${baseDescription || 'Visual reference uploaded'}\nImage context: ${imageDetails}. Use this image as extra context to understand the vibe, chemistry, and style of the message.`;
+          description = `${baseDescription || 'Visual reference uploaded'}\nImage context: ${imageDetails}. Read the screenshot conversation and reply to what she actually said.`;
         }
 
         if (!description) {
@@ -1015,7 +1016,8 @@
             body: JSON.stringify({
               input: {
                 description,
-                response_type: responseTypeSelect.value
+                response_type: responseTypeSelect.value,
+                ...(imageValue ? { image: imageValue } : {})
               }
             })
           });
