@@ -1,112 +1,1064 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OpenRizz</title>
-    <link href="/static/style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <!-- and it's easy to individually load additional languages -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/go.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <meta
+      name="description"
+      content="OpenRizz turns a short description into playful, flirty pickup lines and romantic suggestions."
+    />
+    <style>
+      :root {
+        --bg: #070b14;
+        --bg-deep: #0d1425;
+        --panel: rgba(17, 24, 39, 0.7);
+        --panel-strong: rgba(15, 23, 42, 0.9);
+        --glass: rgba(15, 23, 42, 0.52);
+        --text: #edf4ff;
+        --muted: #a6b7d6;
+        --primary: #8b5cf6;
+        --primary-2: #ec4899;
+        --secondary: #22d3ee;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --danger: #f87171;
+        --border: rgba(148, 163, 184, 0.2);
+        --shadow: 0 24px 60px rgba(10, 15, 30, 0.7);
+      }
 
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, "Segoe UI", Verdana, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.28), transparent 28%),
+          radial-gradient(circle at 100% 10%, rgba(34, 211, 238, 0.2), transparent 26%),
+          radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.14), transparent 30%),
+          linear-gradient(135deg, var(--bg) 0%, var(--bg-deep) 52%, #0a1020 100%);
+        overflow-x: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto;
+        width: 28rem;
+        height: 28rem;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.42;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::before {
+        top: -7rem;
+        left: -5rem;
+        background: rgba(139, 92, 246, 0.35);
+      }
+
+      body::after {
+        right: -6rem;
+        bottom: -8rem;
+        background: rgba(34, 211, 238, 0.2);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 20px 40px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 18px;
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: rgba(15, 23, 42, 0.42);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: var(--shadow);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        box-shadow: 0 10px 28px rgba(139, 92, 246, 0.55);
+      }
+
+      .brand-text {
+        font-size: 1.1rem;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .nav a {
+        transition: color 0.2s ease;
+      }
+
+      .nav a:hover {
+        color: var(--text);
+      }
+
+      .nav-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.05);
+        color: var(--text);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+        align-items: center;
+        padding: 48px 0 30px;
+      }
+
+      .hero-copy {
+        animation: riseIn 0.8s ease both;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        margin-bottom: 22px;
+        border: 1px solid rgba(34, 211, 238, 0.25);
+        border-radius: 999px;
+        background: rgba(34, 211, 238, 0.06);
+        color: #d8f6ff;
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--secondary);
+        box-shadow: 0 0 16px rgba(34, 211, 238, 0.75);
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 560px;
+        font-size: clamp(3rem, 6vw, 5.2rem);
+        line-height: 0.96;
+        letter-spacing: -0.07em;
+        text-wrap: balance;
+      }
+
+      .highlight {
+        background: linear-gradient(135deg, #f9d0ff 0%, #f9a8d4 18%, #c4b5fd 52%, #67e8f9 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-copy p {
+        max-width: 620px;
+        margin: 20px 0 26px;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.75;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+
+      .button {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0.85rem 1.2rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.96rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button.primary {
+        color: white;
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        box-shadow: 0 18px 34px rgba(168, 85, 247, 0.38);
+      }
+
+      .button.secondary {
+        color: var(--text);
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid var(--border);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.6rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(148, 163, 184, 0.04);
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .generator-card {
+        position: relative;
+        padding: 22px;
+        border-radius: 26px;
+        border: 1px solid var(--border);
+        background: rgba(10, 17, 29, 0.72);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+        animation: riseIn 0.9s ease 0.1s both;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .dots {
+        display: inline-flex;
+        gap: 8px;
+      }
+
+      .dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: block;
+      }
+
+      .dots span:nth-child(1) { background: var(--danger); }
+      .dots span:nth-child(2) { background: var(--warning); }
+      .dots span:nth-child(3) { background: var(--success); }
+
+      form {
+        display: grid;
+        gap: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #dfe9ff;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.7);
+        color: var(--text);
+        font: inherit;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      }
+
+      textarea:focus,
+      select:focus {
+        border-color: rgba(34, 211, 238, 0.7);
+        box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
+      }
+
+      textarea {
+        min-height: 145px;
+        resize: vertical;
+        padding: 16px 16px;
+        line-height: 1.7;
+      }
+
+      select {
+        padding: 0.9rem 1rem;
+      }
+
+      .composer-wrap {
+        position: relative;
+      }
+
+      .composer-preview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 12px 0;
+      }
+
+      .image-chip {
+        position: relative;
+        width: 74px;
+        height: 74px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: rgba(15, 23, 42, 0.75);
+      }
+
+      .image-chip img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .image-chip button {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 18px;
+        height: 18px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        cursor: pointer;
+        font-size: 0.8rem;
+        line-height: 1;
+      }
+
+      .upload-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .add-button {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        background: rgba(34, 211, 238, 0.1);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1.5rem;
+        box-shadow: 0 8px 16px rgba(34, 211, 238, 0.15);
+      }
+
+      .add-button:hover {
+        transform: translateY(-1px);
+      }
+
+      textarea {
+        min-height: 145px;
+        resize: vertical;
+        padding: 16px 58px 16px 16px;
+        line-height: 1.7;
+      }
+
+      .submit-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0.5rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.05);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-transform: none;
+      }
+
+      .status-pill::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--secondary);
+        box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+      }
+
+      .status-pill.error::before {
+        background: var(--danger);
+        box-shadow: 0 0 10px rgba(248, 113, 113, 0.7);
+      }
+
+      .status-pill.ready::before {
+        background: var(--success);
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+      }
+
+      .workspace {
+        position: relative;
+        margin-top: 30px;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        background: rgba(11, 16, 27, 0.75);
+        box-shadow: var(--shadow);
+      }
+
+      .workspace-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .workspace-title {
+        margin: 0;
+        font-size: clamp(1.4rem, 2vw, 2rem);
+        letter-spacing: -0.05em;
+      }
+
+      .result-shell {
+        position: relative;
+        min-height: 200px;
+      }
+
+      .empty-state,
+      .error-box,
+      .loading-box,
+      .result-box {
+        display: none;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.45);
+      }
+
+      .empty-state.active,
+      .error-box.active,
+      .loading-box.active,
+      .result-box.active {
+        display: block;
+      }
+
+      .empty-state,
+      .error-box {
+        padding: 24px 20px;
+      }
+
+      .empty-state p,
+      .error-box p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .error-box {
+        border-color: rgba(248, 113, 113, 0.28);
+        background: rgba(127, 29, 29, 0.18);
+      }
+
+      .error-box strong {
+        display: block;
+        margin-bottom: 10px;
+        color: #ffd9d9;
+      }
+
+      .loading-box {
+        padding: 18px 18px 10px;
+      }
+
+      .loading-bar {
+        height: 18px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(148, 163, 184, 0.12), rgba(148, 163, 184, 0.28), rgba(148, 163, 184, 0.12));
+        background-size: 200% 100%;
+        animation: shimmer 1.25s linear infinite;
+      }
+
+      .loading-bar + .loading-bar {
+        margin-top: 12px;
+      }
+
+      .loading-bar.short {
+        width: 68%;
+      }
+
+      .loading-bar.medium {
+        width: 82%;
+      }
+
+      .result-box {
+        padding: 18px 18px 10px;
+      }
+
+      .line-item {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 14px;
+        align-items: start;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      .line-item:last-child {
+        border-bottom: none;
+      }
+
+      .line-index {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(34, 211, 238, 0.14));
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        color: #e9d5ff;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .line-text {
+        min-height: 42px;
+        margin: 0;
+        color: #ecf4ff;
+        line-height: 1.8;
+        font-size: 1rem;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1.1em;
+        margin-left: 2px;
+        background: linear-gradient(180deg, var(--secondary), #e0f2fe);
+        vertical-align: middle;
+        animation: blink 0.75s steps(1) infinite;
+      }
+
+      footer {
+        padding: 32px 0 12px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+
+      @media (max-width: 860px) {
+        .topbar {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav {
+          width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 28px;
+        }
+
+        h1 {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .shell {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+
+        .topbar,
+        .generator-card,
+        .workspace {
+          border-radius: 18px;
+        }
+
+        .cta-row,
+        .submit-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .line-item {
+          grid-template-columns: 36px 1fr;
+          gap: 10px;
+        }
+
+        .line-index {
+          min-width: 36px;
+          height: 36px;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-gray-200 m-8">
-    <!--Generate a SImple Documentation for this APplication-->
-    <h1 class="text-4xl">OpenRizz</h1>
-    <p>OpenRizz is a simple API to give you Pickup lines and Flirt lines</p>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand" aria-label="OpenRizz logo">
+          <div class="brand-mark">O</div>
+          <div class="brand-text">OpenRizz</div>
+        </div>
 
-    <main>
-      Usage: <br>
-      <div class="grid md:grid-cols-2 gap-4">
-        
-      <pre class="border-2 border-gray-300 bg-gray-100">
-      <code class="">
-# curl
-curl --location --request POST 'http://localhost:8000/rizz/invoke' \
-     --header 'Content-Type: application/json' \
-     --data-raw '{
-        "input" : {
-          "description":"Her name is Shreya. She looks cute and has a Heart of Gold (metaphor)!",
-          "response_type":"Funny, Flirty, Seductive"}
-     }'
-      </code>
-      </pre>
-      <pre class="border-2 border-gray-300 bg-gray-100">
-      <code class="language-python">
-# Python 
-import requests
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#generator">Generate</a>
+          <a href="#results">Results</a>
+          <a href="#api">API</a>
+        </nav>
 
-url = "http://localhost:8000/rizz/invoke"
+        <div class="nav-badge">AI Flirt Engine</div>
+      </header>
 
-payload = "{\"input\": {\"description\": \"Her name is Shreya. She looks cute and has a Heart of Gold (metaphor)!\",\"response_type\": \"Funny, Flirty, Seductive\"}}"
-headers = { 'Content-Type': 'application/json' }
-response = requests.request("POST", url, headers=headers, data=payload)
-      </code>
-      </pre>
-      <pre>
-      <code class="language-go">
-# Go
-package main
+      <main>
+        <section class="hero" id="generator">
+          <div class="hero-copy">
+            <div class="eyebrow">Pickup-line generator</div>
+            <h1>
+              Turn a simple description into <span class="highlight">instant charm.</span>
+            </h1>
+            <p>
+              OpenRizz transforms a tiny bit of context into witty, flirty, and unforgettable lines.
+              Feed it a person, a vibe, or a moment and let the API do the magic.
+            </p>
 
-import (
-	"fmt"
-	"io"
-	"log"
-	"net/http"
-	"strings"
-)
+            <div class="cta-row">
+              <button class="button primary" type="button" onclick="document.getElementById('description').focus();">
+                Create a line
+              </button>
+              <button class="button secondary" type="button" id="demo-button">
+                Load sample
+              </button>
+            </div>
 
-func main() {
-	client := &http.Client{}
-	var data = strings.NewReader(`{
-        "input" : {
-          "description":"Her name is Shreya. She looks cute and has a Heart of Gold (metaphor)!",
-          "response_type":"Funny, Flirty, Seductive"}
-     }`)
-	req, err := http.NewRequest("POST", "http://localhost:8000/rizz/invoke", data)
-	if err != nil {
-		log.Fatal(err)
-	}
-	req.Header.Set("Content-Type", "application/json")
-	resp, err := client.Do(req)
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer resp.Body.Close()
-	bodyText, err := io.ReadAll(resp.Body)
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Printf("%s\n", bodyText)
-}
-      </code>
-      </pre>
-      <pre>
-      <code class="language-js">
-# JS
-fetch('http://localhost:8000/rizz/invoke', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    'input': {
-      'description': 'Her name is Shreya. She looks cute and has a Heart of Gold (metaphor)!',
-      'response_type': 'Funny, Flirty, Seductive'
-    }
-  })
-});  </code>
-      </pre>
-      </div>
-    </main>
+            <div class="pill-row" aria-label="Popular tones">
+              <span class="pill">Funny</span>
+              <span class="pill">Flirty</span>
+              <span class="pill">Seductive</span>
+              <span class="pill">Romantic</span>
+            </div>
+          </div>
+
+          <aside class="generator-card" aria-label="OpenRizz generator form">
+            <div class="card-header">
+              <span>Request</span>
+              <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+
+            <form id="rizz-form">
+              <div>
+                <label for="description">Description</label>
+                <div class="composer-wrap">
+                  <div class="composer-preview" id="composer-preview"></div>
+                  <textarea id="description" placeholder="Paste a screenshot or type a scene here...">Her name is Shreya. She has a warm smile, a playful energy, and the kind of heart that makes people feel safe.</textarea>
+                  <input class="upload-input" id="image-upload" type="file" accept="image/*" />
+                  <button class="add-button" type="button" id="add-image-button" aria-label="Add image">+</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="response-type">Response type</label>
+                <select id="response-type">
+                  <option value="Funny, Flirty, Seductive">Funny, Flirty, Seductive</option>
+                  <option value="Romantic, Sweet, Genuine">Romantic, Sweet, Genuine</option>
+                  <option value="Bold, Confident, Sexy">Bold, Confident, Sexy</option>
+                  <option value="Playful, Charming, Smooth">Playful, Charming, Smooth</option>
+                  <option value="Hinglish, Flirty, Desi">Hinglish, Flirty, Desi</option>
+                </select>
+              </div>
+
+              <div class="submit-row">
+                <button class="button primary" type="submit" id="generate-button">Generate lines</button>
+                <span class="status-pill" id="status-pill">Ready</span>
+              </div>
+            </form>
+          </aside>
+        </section>
+
+        <section class="workspace" id="results" aria-live="polite">
+          <div class="workspace-header">
+            <h2 class="workspace-title">Generated response</h2>
+          </div>
+
+          <div class="result-shell">
+            <div class="empty-state active" id="empty-state">
+              <p>Describe the person, their vibe, or the moment. The API will return a curated set of pickup lines.</p>
+            </div>
+
+            <div class="loading-box" id="loading-box" aria-live="polite">
+              <div class="loading-bar"></div>
+              <div class="loading-bar medium"></div>
+              <div class="loading-bar short"></div>
+            </div>
+
+            <div class="error-box" id="error-box" role="alert">
+              <strong>Something went wrong.</strong>
+              <p id="error-text">We couldn’t generate lines right now.</p>
+            </div>
+
+            <div class="result-box" id="result-box"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="api">
+        Powered by the OpenRizz API
+      </footer>
+    </div>
+
     <script>
-document.addEventListener('DOMContentLoaded', (event) => {
-    document.querySelectorAll('pre code').forEach((el) => {
-          hljs.highlightElement(el);
+      const form = document.getElementById('rizz-form');
+      const descriptionInput = document.getElementById('description');
+      const responseTypeSelect = document.getElementById('response-type');
+      const generateButton = document.getElementById('generate-button');
+      const statusPill = document.getElementById('status-pill');
+      const emptyState = document.getElementById('empty-state');
+      const loadingBox = document.getElementById('loading-box');
+      const errorBox = document.getElementById('error-box');
+      const errorText = document.getElementById('error-text');
+      const resultBox = document.getElementById('result-box');
+      const demoButton = document.getElementById('demo-button');
+      const imageUpload = document.getElementById('image-upload');
+      const addImageButton = document.getElementById('add-image-button');
+      const composerPreview = document.getElementById('composer-preview');
+      let uploadedImages = [];
+
+      function setStatus(label, mode = 'neutral') {
+        statusPill.textContent = label;
+        statusPill.classList.remove('ready', 'error');
+
+        if (mode === 'ready') {
+          statusPill.classList.add('ready');
+        }
+
+        if (mode === 'error') {
+          statusPill.classList.add('error');
+        }
+      }
+
+      function hidePanels() {
+        emptyState.classList.remove('active');
+        loadingBox.classList.remove('active');
+        errorBox.classList.remove('active');
+        resultBox.classList.remove('active');
+        resultBox.innerHTML = '';
+      }
+
+      function showLoading() {
+        hidePanels();
+        loadingBox.classList.add('active');
+        setStatus('Generating...');
+        generateButton.disabled = true;
+        generateButton.textContent = 'Generating...';
+      }
+
+      function renderImageChips() {
+        composerPreview.innerHTML = '';
+
+        uploadedImages.forEach((image, index) => {
+          const chip = document.createElement('div');
+          chip.className = 'image-chip';
+
+          const img = document.createElement('img');
+          img.src = image.dataUrl;
+          img.alt = image.name || `Pasted image ${index + 1}`;
+
+          const removeButton = document.createElement('button');
+          removeButton.type = 'button';
+          removeButton.textContent = '×';
+          removeButton.setAttribute('aria-label', `Remove ${image.name || 'image'}`);
+          removeButton.addEventListener('click', () => {
+            uploadedImages.splice(index, 1);
+            renderImageChips();
+          });
+
+          chip.appendChild(img);
+          chip.appendChild(removeButton);
+          composerPreview.appendChild(chip);
         });
-});
+      }
+
+      function addImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          uploadedImages.push({
+            name: file.name,
+            dataUrl: reader.result
+          });
+          renderImageChips();
+        };
+
+        reader.readAsDataURL(file);
+      }
+
+      imageUpload.addEventListener('change', (event) => {
+        const files = Array.from(event.target.files || []);
+        files.forEach(addImageFile);
+        imageUpload.value = '';
+      });
+
+      addImageButton.addEventListener('click', () => imageUpload.click());
+
+      descriptionInput.addEventListener('paste', (event) => {
+        const items = Array.from(event.clipboardData?.items || []);
+        const imageItems = items.filter((item) => item.type.startsWith('image/'));
+
+        if (!imageItems.length) {
+          return;
+        }
+
+        event.preventDefault();
+        imageItems.forEach((item) => {
+          const file = item.getAsFile();
+          if (file) {
+            addImageFile(file);
+          }
+        });
+      });
+
+      function showEmptyState() {
+        hidePanels();
+        emptyState.classList.add('active');
+        setStatus('Ready');
+        generateButton.disabled = false;
+        generateButton.textContent = 'Generate lines';
+      }
+
+      function showError(message) {
+        hidePanels();
+        errorText.textContent = message;
+        errorBox.classList.add('active');
+        setStatus('Error', 'error');
+        generateButton.disabled = false;
+        generateButton.textContent = 'Try again';
+      }
+
+      function typeText(element, text) {
+        let index = 0;
+
+        function tick() {
+          element.textContent = text.slice(0, index);
+          index += 1;
+
+          if (index <= text.length) {
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            element.appendChild(cursor);
+            setTimeout(tick, 22);
+          }
+        }
+
+        tick();
+      }
+
+      function renderOutput(lines) {
+        hidePanels();
+        resultBox.classList.add('active');
+        resultBox.innerHTML = '';
+
+        lines.forEach((line, index) => {
+          const item = document.createElement('div');
+          item.className = 'line-item';
+
+          const indexEl = document.createElement('div');
+          indexEl.className = 'line-index';
+          indexEl.textContent = String(index + 1).padStart(2, '0');
+
+          const textEl = document.createElement('p');
+          textEl.className = 'line-text';
+
+          item.appendChild(indexEl);
+          item.appendChild(textEl);
+          resultBox.appendChild(item);
+
+          typeText(textEl, String(line).trim());
+        });
+
+        setStatus('Ready', 'ready');
+        generateButton.disabled = false;
+        generateButton.textContent = 'Generate lines';
+      }
+
+      async function generateLines() {
+        const baseDescription = descriptionInput.value.trim();
+        let description = baseDescription;
+
+        if (uploadedImages.length) {
+          const imageDetails = uploadedImages
+            .map((img, index) => `Image ${index + 1}: ${img.name || 'uploaded screenshot'}`)
+            .join('; ');
+
+          description = `${baseDescription || 'Visual reference uploaded'}\nImage context: ${imageDetails}. Use this image as extra context to understand the vibe, chemistry, and style of the message.`;
+        }
+
+        if (!description) {
+          showError('Please enter a short description or paste an image so OpenRizz can craft the right lines.');
+          return;
+        }
+
+        showLoading();
+
+        try {
+          const response = await fetch('/rizz/invoke', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              input: {
+                description,
+                response_type: responseTypeSelect.value
+              }
+            })
+          });
+
+          let data = {};
+          try {
+            data = await response.json();
+          } catch (error) {
+            data = {};
+          }
+
+          if (!response.ok) {
+            throw new Error(data?.detail || data?.error || `Request failed with status ${response.status}.`);
+          }
+
+          const lines = Array.isArray(data.output)
+            ? data.output
+            : Array.isArray(data.lines)
+              ? data.lines
+              : [];
+
+          if (!lines.length) {
+            throw new Error('The API responded without any lines. Please try a different description.');
+          }
+
+          renderOutput(lines);
+        } catch (error) {
+          showError(error.message || 'The request failed. Please try again.');
+        }
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        generateLines();
+      });
+
+      demoButton.addEventListener('click', () => {
+        descriptionInput.value = 'She is confident, funny, and always knows how to make everyone feel seen.';
+        responseTypeSelect.value = 'Funny, Flirty, Seductive';
+        generateLines();
+      });
+
+      showEmptyState();
     </script>
   </body>
 </html>
