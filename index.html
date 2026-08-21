@@ -322,8 +322,7 @@
         text-transform: uppercase;
       }
 
-      textarea,
-      select {
+      textarea {
         width: 100%;
         border: 1px solid rgba(148, 163, 184, 0.2);
         border-radius: 16px;
@@ -334,8 +333,7 @@
         transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
       }
 
-      textarea:focus,
-      select:focus {
+      textarea:focus {
         border-color: rgba(34, 211, 238, 0.7);
         box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
       }
@@ -347,8 +345,29 @@
         line-height: 1.7;
       }
 
-      select {
-        padding: 0.9rem 1rem;
+      .vibe-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .vibe-pill {
+        appearance: none;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.62rem 0.82rem;
+        background: rgba(148, 163, 184, 0.05);
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.82rem;
+      }
+
+      .vibe-pill.active,
+      .vibe-pill:hover {
+        border-color: rgba(34, 211, 238, 0.65);
+        background: rgba(34, 211, 238, 0.12);
+        color: var(--text);
       }
 
       .composer-wrap {
@@ -604,6 +623,23 @@
         font-size: 1rem;
       }
 
+      .copy-button {
+        align-self: center;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 10px;
+        padding: 0.45rem 0.65rem;
+        background: rgba(148, 163, 184, 0.06);
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.75rem;
+      }
+
+      .copy-button:hover {
+        color: var(--text);
+        border-color: rgba(34, 211, 238, 0.55);
+      }
+
       .cursor {
         display: inline-block;
         width: 2px;
@@ -761,14 +797,13 @@
               </div>
 
               <div>
-                <label for="response-type">Response type</label>
-                <select id="response-type">
-                  <option value="Funny, Flirty, Seductive">Funny, Flirty, Seductive</option>
-                  <option value="Romantic, Sweet, Genuine">Romantic, Sweet, Genuine</option>
-                  <option value="Bold, Confident, Sexy">Bold, Confident, Sexy</option>
-                  <option value="Playful, Charming, Smooth">Playful, Charming, Smooth</option>
-                  <option value="Hinglish, Flirty, Desi">Hinglish, Flirty, Desi</option>
-                </select>
+                <label>Vibe</label>
+                <div class="vibe-pills" id="vibe-pills" role="group" aria-label="Choose a vibe">
+                  <button class="vibe-pill" type="button" data-value="Funny">Funny</button>
+                  <button class="vibe-pill active" type="button" data-value="Flirty" aria-pressed="true">Flirty</button>
+                  <button class="vibe-pill" type="button" data-value="Seductive">Seductive</button>
+                  <button class="vibe-pill" type="button" data-value="Hinglish, Desi">Hinglish</button>
+                </div>
               </div>
 
               <div class="submit-row">
@@ -813,7 +848,7 @@
     <script>
       const form = document.getElementById('rizz-form');
       const descriptionInput = document.getElementById('description');
-      const responseTypeSelect = document.getElementById('response-type');
+      const vibePills = document.getElementById('vibe-pills');
       const generateButton = document.getElementById('generate-button');
       const statusPill = document.getElementById('status-pill');
       const emptyState = document.getElementById('empty-state');
@@ -826,6 +861,18 @@
       const addImageButton = document.getElementById('add-image-button');
       const composerPreview = document.getElementById('composer-preview');
       let uploadedImages = [];
+      let selectedVibe = 'Flirty';
+
+      vibePills.addEventListener('click', (event) => {
+        const pill = event.target.closest('.vibe-pill');
+        if (!pill) return;
+        selectedVibe = pill.dataset.value || 'Flirty';
+        vibePills.querySelectorAll('.vibe-pill').forEach((item) => {
+          const active = item === pill;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+      });
 
       function setStatus(label, mode = 'neutral') {
         statusPill.textContent = label;
@@ -975,8 +1022,19 @@
           const textEl = document.createElement('p');
           textEl.className = 'line-text';
 
+          const copyButton = document.createElement('button');
+          copyButton.className = 'copy-button';
+          copyButton.type = 'button';
+          copyButton.textContent = 'Copy';
+          copyButton.addEventListener('click', async () => {
+            await navigator.clipboard.writeText(String(line).trim());
+            copyButton.textContent = 'Copied';
+            setTimeout(() => { copyButton.textContent = 'Copy'; }, 1200);
+          });
+
           item.appendChild(indexEl);
           item.appendChild(textEl);
+          item.appendChild(copyButton);
           resultBox.appendChild(item);
 
           typeText(textEl, String(line).trim());
@@ -1016,7 +1074,7 @@
             body: JSON.stringify({
               input: {
                 description,
-                response_type: responseTypeSelect.value,
+                response_type: selectedVibe || 'Flirty',
                 ...(imageValue ? { image: imageValue } : {})
               }
             })
@@ -1056,7 +1114,12 @@
 
       demoButton.addEventListener('click', () => {
         descriptionInput.value = 'She is confident, funny, and always knows how to make everyone feel seen.';
-        responseTypeSelect.value = 'Funny, Flirty, Seductive';
+        selectedVibe = 'Funny';
+        vibePills.querySelectorAll('.vibe-pill').forEach((item) => {
+          const active = item.dataset.value === selectedVibe;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
         generateLines();
       });
 
