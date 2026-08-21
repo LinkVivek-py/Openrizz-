@@ -1,8 +1,6 @@
 from langchain_groq import ChatGroq
 
-groq = ChatGroq(
+llm = ChatGroq(
     model_name="qwen/qwen3.6-27b",
-    streaming=True,
+    temperature=0.7,
 )
-
-llm = groq

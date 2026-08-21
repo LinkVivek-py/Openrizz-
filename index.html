@@ -936,12 +936,26 @@
 
         const reader = new FileReader();
         reader.onload = () => {
-          uploadedImages.push({
-            name: file.name,
-            dataUrl: reader.result
-          });
-          renderImageChips();
+          const image = new Image();
+          image.onload = () => {
+            const maxSize = 1600;
+            const scale = Math.min(1, maxSize / Math.max(image.naturalWidth, image.naturalHeight));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+
+            uploadedImages.push({
+              name: file.name,
+              dataUrl: canvas.toDataURL('image/jpeg', 0.88)
+            });
+            renderImageChips();
+          };
+          image.onerror = () => showError('This image could not be decoded. Please upload a PNG or JPG screenshot.');
+          image.src = reader.result;
         };
+
+        reader.onerror = () => showError('The image could not be read. Please try uploading it again.');
 
         reader.readAsDataURL(file);
       }
@@ -969,6 +983,13 @@
             addImageFile(file);
           }
         });
+      });
+
+      descriptionInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
       });
 
       function showEmptyState() {
@@ -1075,7 +1096,7 @@
               input: {
                 description,
                 response_type: selectedVibe || 'Flirty',
-                ...(imageValue ? { image: imageValue } : {})
+                ...(imageValue ? { image_base64: imageValue } : {})
               }
             })
           });
@@ -1088,7 +1109,10 @@
           }
 
           if (!response.ok) {
-            throw new Error(data?.detail || data?.error || `Request failed with status ${response.status}.`);
+            const serverMessage = typeof data === 'string'
+              ? data
+              : data?.detail || data?.error || data?.message;
+            throw new Error(serverMessage || `Request failed with status ${response.status}. Check the server terminal.`);
           }
 
           const lines = Array.isArray(data.output)
