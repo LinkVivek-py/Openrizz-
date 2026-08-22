@@ -95,3 +95,87 @@ fetch('http://localhost:8000/rizz/invoke', {
 ```
 ### Response
 The API will return a response based on the input provided. The response will be in the same format as the input.
+
+# OpenRizz
+
+OpenRizz is an AI-powered reply generator for real conversations. Paste a chat screenshot or describe the situation, choose a vibe, and generate three context-aware flirty, funny, or seductive reply options.
+
+## Features
+
+- Reads chat screenshots to understand conversation context, tone, and the latest message.
+- Accepts text descriptions when no screenshot is available.
+- Generates three personalized reply options.
+- Supports Funny, Flirty, Seductive, and Hinglish/Desi vibes.
+- Includes a responsive single-page web interface with image upload and paste support.
+- Provides a FastAPI endpoint at `/rizz/invoke`.
+
+## Tech Stack
+
+- Python
+- FastAPI
+- LangChain and LangServe
+- Groq API
+- `qwen/qwen3.6-27b` multimodal model
+- Vanilla HTML, CSS, and JavaScript
+
+## Run Locally
+
+### 1. Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
+
+### 2. Activate the virtual environment
+
+On Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Set your Groq API key in a `.env` file:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+### 4. Start the application
+
+```bash
+uvicorn app:app --port 8000
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser.
+
+## API Usage
+
+Send a request to `POST /rizz/invoke`:
+
+```json
+{
+  "input": {
+    "description": "She said she loves coffee and has a playful sense of humor.",
+    "response_type": "Flirty",
+    "image_base64": "data:image/jpeg;base64,..."
+  }
+}
+```
+
+The `image_base64` field is optional. Use `image_url` instead when providing a publicly accessible image URL.
+
+## License
+
+Copyright (C) 2026 LinkVivek-py
